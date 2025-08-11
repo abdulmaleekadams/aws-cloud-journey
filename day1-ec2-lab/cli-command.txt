@@ -1,0 +1,22 @@
+# 1. Launch EC2 instance via AWS Console or CLI
+
+# 2. Connect to EC2 via SSH
+ssh -i your-keypair.pem ec2-user@<your-ec2-public-ip>
+
+# 3. Ensure security group allows inbound HTTP (port 80)
+
+# 4. Update packages and install nginx
+sudo yum update -y
+sudo yum install nginx -y
+
+# 5. Start and enable nginx service
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+# 6. Deploy hello.html page
+sudo mv hello.html /usr/share/nginx/html/index.html
+sudo systemctl restart nginx
+
+# 7. Access http://<your-ec2-public-ip> in your browser
+
+# 8. When done, terminate the EC2 instance via AWS Console to avoid charges
